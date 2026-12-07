@@ -72,7 +72,7 @@ body {
     background-color: #e0f7fa;
     color: #222222;
     padding: 1rem;
-    overflow-x: hidden; /* Guarantees no horizontal scrolling */
+    overflow-x: hidden;
 }
 
 img {
@@ -255,4 +255,75 @@ footer {
 
 .delete-btn:hover {
     background-color: #900;
+}
+/* Form Layout & Grouping */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #03045e;
+}
+
+.required {
+    color: #d8000c;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #b0bec5;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #0077b6;
+    box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.2);
+}
+
+.form-group.has-error input,
+.form-group.has-error select,
+.form-group.has-error textarea {
+    border-color: #d8000c;
+    background-color: #fff8f8;
+}
+
+.error-message {
+    color: #d8000c;
+    font-size: 0.875rem;
+    font-weight: 600;
+    min-height: 1.25rem;
+}
+
+.error-summary-banner {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 2px solid #ef5350;
+    padding: 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.success-banner {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 2px solid #66bb6a;
+    padding: 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    margin-bottom: 20px;
 }

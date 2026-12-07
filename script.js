@@ -81,3 +81,100 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 });
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    const form = document.getElementById('portfolio-contact-form');
+    const summaryError = document.getElementById('form-summary-error');
+    const successBanner = document.getElementById('form-success-banner');
+
+    const fields = [
+        { 
+            input: document.getElementById('contact-name'), 
+            errorEl: document.getElementById('error-name'), 
+            group: document.getElementById('group-name'), 
+            labelName: 'Full Name' 
+        },
+        { 
+            input: document.getElementById('contact-email'), 
+            errorEl: document.getElementById('error-email'), 
+            group: document.getElementById('group-email'), 
+            labelName: 'Email Address' 
+        },
+        { 
+            input: document.getElementById('contact-subject'), 
+            errorEl: document.getElementById('error-subject'), 
+            group: document.getElementById('group-subject'), 
+            labelName: 'Subject' 
+        },
+        { 
+            input: document.getElementById('contact-message'), 
+            errorEl: document.getElementById('error-message'), 
+            group: document.getElementById('group-message'), 
+            labelName: 'Message' 
+        }
+    ];
+
+    function isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email.trim());
+    }
+
+    function showError(field, message) {
+        field.errorEl.textContent = message;
+        field.input.setAttribute('aria-invalid', 'true');
+        field.group.classList.add('has-error');
+    }
+
+    function clearError(field) {
+        field.errorEl.textContent = '';
+        field.input.removeAttribute('aria-invalid');
+        field.group.classList.remove('has-error');
+
+        const remainingErrors = fields.some(f => f.errorEl.textContent !== '');
+        if (!remainingErrors) {
+            summaryError.style.display = 'none';
+        }
+    }
+
+    fields.forEach(field => {
+        const eventType = field.input.tagName === 'SELECT' ? 'change' : 'input';
+        
+        field.input.addEventListener(eventType, () => {
+            clearError(field);
+        });
+    });
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        let hasErrors = false;
+        successBanner.style.display = 'none';
+
+        fields.forEach(field => {
+            const fieldValue = field.input.value.trim();
+
+            if (fieldValue === '') {
+                showError(field, `${field.labelName} cannot be empty.`);
+                hasErrors = true;
+            } 
+            else if (field.input.id === 'contact-email' && !isValidEmail(fieldValue)) {
+                showError(field, 'Please enter a valid email address containing "@" and a domain (e.g., name@example.com).');
+                hasErrors = true;
+            } 
+            else {
+                clearError(field);
+            }
+        });
+
+        if (hasErrors) {
+            summaryError.style.display = 'block';
+            summaryError.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+            summaryError.style.display = 'none';
+            successBanner.style.display = 'block';
+            form.reset();
+        }
+    });
+
+});
