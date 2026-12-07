@@ -60,7 +60,7 @@ h1{
     color:  green
 }
 
-{
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -194,4 +194,65 @@ footer {
     nav a {
         padding: 0.75rem 1.5rem;
     }
+}
+.interactive-card {
+    background-color: #fffde7;
+    border: 2px solid #fbc02d;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.action-btn {
+    background-color: #0077b6;
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.action-btn:hover {
+    background-color: #03045e;
+}
+
+.list-input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.dynamic-topping-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.topping-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 10px 14px;
+    border: 1px solid #00b4d8;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+.delete-btn {
+    background-color: #d8000c;
+    color: #ffffff;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: #900;
 }

@@ -7,6 +7,36 @@
     <title>Shauntell's First Website</title>
     
 </head>
+
+<main> 
+<section id="interactive-zone">
+    <h2>Interactive Fan Zone</h2>
+
+    <article class="interactive-card">
+        <h3>Random SpongeBob Quote Generator</h3>
+        <p id="quote-display">"I'm ready! I'm ready! I'm ready!" — SpongeBob</p>
+        <button id="quote-btn" type="button" class="action-btn">Get New Quote</button>
+    </article>
+
+    <article class="interactive-card" id="style-card">
+        <h3>Live Card Style Customizer</h3>
+        <label for="color-picker">Type a color name or hex code to change card background:</label>
+        <input type="text" id="color-picker" placeholder="e.g., lightyellow, #e0f7fa, pink">
+        <p id="style-preview-text">Watch this card change color in real time as you type!</p>
+    </article>
+
+    <article class="interactive-card">
+        <h3>Build Your Krabby Patty Toppings List</h3>
+        <div class="list-input-group">
+            <input type="text" id="topping-input" placeholder="e.g., Extra Pickles, Secret Sauce">
+            <button id="add-topping-btn" type="button" class="action-btn">Add Topping</button>
+        </div>
+        <ul id="topping-list" class="dynamic-topping-list">
+        </ul>
+    </article>
+</section>
+</main>
+
 <body>
 <h1>All Things Spongebob</h1> 
 <img src="channels4_banner.jpg" alt="Spongebob Banner">
@@ -72,5 +102,7 @@
 <footer>
     <p>&copy; 2026 Shauntell's Class Website</p>
 </footer>
+
+    <script src="script.js" defer></script>
 </body>
 </html>
